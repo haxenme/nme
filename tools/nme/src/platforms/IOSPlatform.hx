@@ -191,6 +191,10 @@ class IOSPlatform extends Platform
       context.HAS_LAUNCH_IMAGE = !useLaunchScreen;
       context.USE_LAUNCH_SCREEN = useLaunchScreen;
       context.OBJC_ARC = false;
+      // Used by AdMobIos.mm, which is compiled by xcode without the haxe defines
+      var realAds = project.hasDef("NME_REAL_ADS");
+      context.NME_ADMOB_INTERSTITIAL_ID = realAds ? project.getDef("NME_ADMOB_INTERSTITIAL_ID") : null;
+      context.NME_ADMOB_REWARD_ID = realAds ? project.getDef("NME_ADMOB_REWARD_ID") : null;
       context.PROJECT_DIRECTORY = Sys.getCwd();
       context.APP_FILE = project.app.file;
       context.REDIRECT_TRACE = redirectTrace;

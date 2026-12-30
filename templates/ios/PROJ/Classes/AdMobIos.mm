@@ -19,23 +19,21 @@ void c_nmeAdMobOnEvent(const char *event);
 
 // ---------------------------------------------------------------------------
 // Ad unit ID resolution.
-// When NME_REAL_ADS is defined the hxcpp build passes the configured IDs as
-// preprocessor defines; otherwise fall back to Google test IDs.
+// This file is compiled by Xcode, which does not see the haxe defines, so the
+// configured IDs are written in when the nme tool generates the project.
+// The IDs are only set with NME_REAL_ADS, otherwise use the Google test IDs.
 // ---------------------------------------------------------------------------
-#define NME_ADMOB_XSTR(x) #x
-#define NME_ADMOB_STR(x)  NME_ADMOB_XSTR(x)
-
-#if defined(NME_REAL_ADS) && defined(NME_ADMOB_INTERSTITIAL_ID)
-static NSString *const kNMEInterstitialAdUnitID = @NME_ADMOB_STR(NME_ADMOB_INTERSTITIAL_ID);
-#else
+::if NME_ADMOB_INTERSTITIAL_ID::
+static NSString *const kNMEInterstitialAdUnitID = @"::NME_ADMOB_INTERSTITIAL_ID::";
+::else::
 static NSString *const kNMEInterstitialAdUnitID = @"ca-app-pub-3940256099942544/4411468910";
-#endif
+::end::
 
-#if defined(NME_REAL_ADS) && defined(NME_ADMOB_REWARD_ID)
-static NSString *const kNMERewardedAdUnitID = @NME_ADMOB_STR(NME_ADMOB_REWARD_ID);
-#else
+::if NME_ADMOB_REWARD_ID::
+static NSString *const kNMERewardedAdUnitID = @"::NME_ADMOB_REWARD_ID::";
+::else::
 static NSString *const kNMERewardedAdUnitID = @"ca-app-pub-3940256099942544/1712485313";
-#endif
+::end::
 
 // ---------------------------------------------------------------------------
 // Forward declarations
